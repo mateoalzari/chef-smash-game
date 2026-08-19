@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Smash - Tenis de Hamburguesas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- PANTALLA 1: REGISTRO Y SELECCIÓN -->
+  <div id="setup-screen" class="screen">
+    <h1> CHEF SMASH </h1>
+    
+    <div class="players-container">
+      <!-- JUGADOR 1 -->
+      <div class="player-box">
+        <h2>Jugador 1 (WASD + F)</h2>
+        <input type="text" id="p1-name" placeholder="Nombre P1" maxlength="10">
+        <div class="character-select">
+          <p>Personaje:</p>
+          <div class="char-card selected" id="p1-char-0"> </div>
+          <div class="char-card" id="p1-char-1"> </div>
+        </div>
+      </div>
+
+      <!-- JUGADOR 2 -->
+      <div class="player-box">
+        <h2>Jugador 2 (Flechas + L)</h2>
+        <input type="text" id="p2-name" placeholder="Nombre P2" maxlength="10">
+        <div class="character-select">
+          <p>Personaje:</p>
+          <div class="char-card selected" id="p2-char-0"> </div>
+          <div class="char-card" id="p2-char-1"> </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="start-btn">¡A COCINAR!</button>
+
+    <!-- TABLA DE RANKING EN EL MENÚ -->
+    <div class="leaderboard-box">
+      <h3>🏆 Top Ranking</h3>
+      <ol id="high-scores-list">
+        <!-- Se llena con JS -->
+      </ol>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: JUEGO (CANVAS) -->
+  <div id="game-screen" class="screen hidden">
+    <div id="hud">
+      <div id="p1-hud">P1: <span id="p1-score">0</span> pts</div>
+      <div id="burger-temp">🔥 Temp: <span id="temp-val">20</span>°C</div>
+      <div id="p2-hud">P2: <span id="p2-score">0</span> pts</div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
